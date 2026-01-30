@@ -80,4 +80,35 @@ FUNCTION maintenance_due_checker ()
     SEND status TO DISPLAY
 ENDFUNCTION
 
+## task 4
+FUNCTION priority_classifier ()
+    BEGIN FUNCTION
+    SET priority TO ""
+    SET warning TO ""
 
+    RECEIVE condition FROM (STRING) KEYBOARD
+    RECEIVE days FROM (INTEGER) KEYBOARD
+    RECEIVE inUse FROM (STRING) KEYBOARD
+
+    IF days < 0 THEN
+        SEND "Error: days must be 0 or more" TO DISPLAY
+        RETURN
+    END IF
+
+    IF condition = "Critical" OR days >= 60 THEN
+        SET priority TO "High"
+    ELSE IF condition = "Worn" OR (days >= 30 AND days <= 59) THEN
+        SET priority TO "Medium"
+    ELSE IF condition = "Good" AND days < 30 THEN
+        SET priority TO "Low"
+    ELSE
+        SEND "Error: invalid condition" TO DISPLAY
+        RETURN
+    END IF
+
+    IF inUse = "Yes" THEN
+        SET warning TO " Warning: Machine in use"
+    END IF
+
+    SEND priority + warning TO DISPLAY
+ENDFUNCTION
